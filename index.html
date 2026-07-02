@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shiji Services — CV და LinkedIn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14151A;
+    --ink-2:#1C1D26;
+    --paper:#EDE4C8;
+    --paper-2:#E4D9B4;
+    --paper-line:#C9BC91;
+    --gold:#C6A24D;
+    --gold-dim:#8F7434;
+    --stamp:#A63A2E;
+    --stamp-dim:#7A2A21;
+    --text-on-ink:#EDE9DC;
+    --text-on-ink-dim:#A9A79C;
+    --text-on-paper:#221D10;
+    --text-on-paper-dim:#5B5236;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--text-on-ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 32px;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:3px;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,21,26,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(237,233,220,0.08);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; padding:20px 32px;}
+  .logo{font-family:'Fraunces',serif; font-size:20px; font-weight:600; letter-spacing:0.01em;}
+  .logo span{color:var(--gold);}
+  .navlinks{display:flex; gap:32px; font-size:14px; color:var(--text-on-ink-dim);}
+  .navlinks a{text-decoration:none; transition:color .15s;}
+  .navlinks a:hover{color:var(--text-on-ink);}
+  .navlinks .cta{
+    color:var(--ink); background:var(--gold); padding:9px 18px; border-radius:3px;
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.03em;
+  }
+  .navlinks .cta:hover{background:#D6B563;}
+  @media (max-width:760px){ .navlinks a:not(.cta){display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:96px 0 110px;
+    overflow:hidden;
+    border-bottom:1px solid rgba(237,233,220,0.08);
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(237,233,220,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(237,233,220,0.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 30% 20%, black, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center; position:relative;}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--gold);}
+  h1{
+    font-family:'Fraunces',serif; font-weight:500; font-size:clamp(34px,5vw,56px);
+    line-height:1.08; letter-spacing:-0.01em; color:var(--text-on-ink); max-width:14ch;
+  }
+  h1 em{font-style:italic; color:var(--gold);}
+  .hero p.lede{
+    margin-top:22px; font-size:17px; color:var(--text-on-ink-dim); max-width:44ch;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:34px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:3px; font-size:14.5px; font-weight:500;
+    text-decoration:none; transition:transform .15s, background .15s;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink);}
+  .btn-primary:hover{background:#D6B563; transform:translateY(-1px);}
+  .btn-ghost{border:1px solid rgba(237,233,220,0.25); color:var(--text-on-ink);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* seal */
+  .seal-wrap{display:flex; justify-content:center; position:relative;}
+  .seal{width:min(280px,80vw); animation:spin 40s linear infinite;}
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .seal-static{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:78px; height:78px;}
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .head{max-width:640px; margin-bottom:48px;}
+  .head .eyebrow{margin-bottom:14px;}
+  .head h2{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,3.4vw,36px); color:var(--text-on-ink);}
+  .head p{margin-top:14px; color:var(--text-on-ink-dim); font-size:15.5px; max-width:52ch;}
+
+  /* ---------- services ---------- */
+  .services{border-bottom:1px solid rgba(237,233,220,0.08);}
+  .svc-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  @media (max-width:760px){ .svc-grid{grid-template-columns:1fr;} }
+  .svc-card{
+    background:var(--paper); color:var(--text-on-paper);
+    border-radius:6px; padding:34px 32px; position:relative;
+    border:1px solid var(--paper-line);
+  }
+  .svc-card .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--text-on-paper-dim);
+  }
+  .svc-card h3{
+    font-family:'Fraunces',serif; font-size:24px; font-weight:500; margin-top:8px;
+  }
+  .price-row{
+    display:flex; align-items:baseline; gap:8px; margin-top:16px; padding-top:16px;
+    border-top:1px dashed var(--paper-line);
+  }
+  .price{font-family:'IBM Plex Mono',monospace; font-size:32px; font-weight:500; color:var(--stamp);}
+  .price-unit{font-size:13px; color:var(--text-on-paper-dim);}
+  .svc-list{list-style:none; margin-top:20px; display:flex; flex-direction:column; gap:9px;}
+  .svc-list li{font-size:14.5px; color:var(--text-on-paper-dim); display:flex; gap:10px;}
+  .svc-list li::before{content:"—"; color:var(--stamp); flex-shrink:0;}
+
+  /* ---------- portfolio ---------- */
+  .port-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:24px;}
+  @media (max-width:860px){ .port-grid{grid-template-columns:1fr;} }
+  .browser-card{
+    background:var(--paper); border-radius:6px; overflow:hidden; border:1px solid var(--paper-line);
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px;
+    background:var(--paper-2); border-bottom:1px solid var(--paper-line);
+  }
+  .browser-dot{width:9px; height:9px; border-radius:50%; background:var(--paper-line);}
+  .browser-url{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-on-paper-dim);
+    margin-left:8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .browser-body{padding:28px 24px 24px;}
+  .li-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:#0A66C2; background:rgba(10,102,194,0.08); padding:5px 10px; border-radius:3px; margin-bottom:16px;
+  }
+  .browser-body h4{font-family:'Fraunces',serif; font-size:20px; font-weight:500; color:var(--text-on-paper);}
+  .browser-body p{font-size:14px; color:var(--text-on-paper-dim); margin-top:8px;}
+  .browser-body .btn{margin-top:20px; padding:11px 20px; font-size:13.5px;}
+
+  .mock-card{
+    background:var(--paper); border-radius:6px; border:1px solid var(--paper-line); padding:26px 24px;
+  }
+  .mock-doc{
+    background:#fff; border-radius:4px; padding:20px 18px; box-shadow:inset 0 0 0 1px var(--paper-line);
+  }
+  .mock-name{width:58%; height:11px; background:var(--text-on-paper); border-radius:2px; opacity:0.85;}
+  .mock-title{width:38%; height:7px; background:var(--stamp); border-radius:2px; margin-top:8px; opacity:0.7;}
+  .mock-rule{height:1px; background:var(--paper-line); margin:16px 0;}
+  .mock-line{height:6px; background:var(--paper-line); border-radius:2px; margin-top:9px;}
+  .mock-caption{
+    font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-on-paper-dim);
+    margin-top:16px; text-align:center;
+  }
+
+  /* ---------- process ---------- */
+  .process{border-top:1px solid rgba(237,233,220,0.08); border-bottom:1px solid rgba(237,233,220,0.08);}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr;} }
+  .step{padding-top:20px; border-top:1px solid rgba(198,162,77,0.4);}
+  .step .num{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--gold);}
+  .step h4{font-family:'Fraunces',serif; font-size:19px; font-weight:500; margin-top:10px; color:var(--text-on-ink);}
+  .step p{font-size:14px; color:var(--text-on-ink-dim); margin-top:8px;}
+
+  /* ---------- contact ---------- */
+  .contact-band{
+    background:var(--paper); color:var(--text-on-paper); position:relative; overflow:hidden;
+  }
+  .contact-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap;
+  }
+  .contact-inner h2{
+    font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,3.6vw,38px); max-width:12ch;
+  }
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .clink{
+    display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--paper-line);
+    padding:14px 20px; border-radius:5px; text-decoration:none; color:var(--text-on-paper);
+    font-size:14.5px; transition:border-color .15s;
+  }
+  .clink:hover{border-color:var(--stamp);}
+  .clink .plat{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-on-paper-dim); display:block;}
+  .clink .handle{font-weight:500;}
+
+  footer{padding:32px; text-align:center; font-size:12.5px; color:var(--text-on-ink-dim); font-family:'IBM Plex Mono',monospace;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="logo">Shiji <span>Services</span></div>
+    <nav class="navlinks">
+      <a href="#services">სერვისები</a>
+      <a href="#portfolio">ნიმუშები</a>
+      <a href="#process">პროცესი</a>
+      <a href="#contact" class="cta">დაკავშირება</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">CV &amp; LinkedIn ატელიე</div>
+      <h1>თქვენი კარიერის პირველი<br><em>დამტკიცებული</em> შთაბეჭდილება</h1>
+      <p class="lede">ვწერ და ვაწესრიგებ LinkedIn პროფილებსა და ინგლისურენოვან CV-ებს, რომლებიც აჩვენებენ თქვენს გამოცდილებას ისე, როგორც დამსაქმებელი დაინტერესდება.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#services">ფასები და სერვისები</a>
+        <a class="btn btn-ghost" href="#contact">დამიკავშირდით</a>
+      </div>
+    </div>
+    <div class="seal-wrap">
+      <svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Shiji Services stamp">
+        <defs>
+          <path id="sealCircle" d="M 100,100 m -74,0 a 74,74 0 1,1 148,0 a 74,74 0 1,1 -148,0" />
+        </defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="#C6A24D" stroke-width="1" opacity="0.5"/>
+        <circle cx="100" cy="100" r="86" fill="none" stroke="#C6A24D" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="60" fill="none" stroke="#C6A24D" stroke-width="1" stroke-dasharray="2 4"/>
+        <text font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="3" fill="#C6A24D">
+          <textPath href="#sealCircle" startOffset="0%">SHIJI SERVICES • CV &amp; LINKEDIN • SHIJI SERVICES • CV &amp; LINKEDIN •</textPath>
+        </text>
+      </svg>
+      <svg class="seal-static" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M30 52 L44 66 L72 34" fill="none" stroke="#C6A24D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">სერვისები</div>
+      <h2>ორი დოკუმენტი, რომელიც კარიერას ხსნის</h2>
+      <p>თითოეული შეკვეთა ინდივიდუალურადაა მომზადებული — თქვენი გამოცდილების, სფეროსა და მიზნების მიხედვით.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <span class="tag">Profile</span>
+        <h3>LinkedIn პროფილი</h3>
+        <div class="price-row"><span class="price">20</span><span class="price-unit">ლარი</span></div>
+        <ul class="svc-list">
+          <li>სათაურის, აღწერისა და გამოცდილების გამართვა</li>
+          <li>საკვანძო სიტყვები, რომლებსაც დამსაქმებლები ეძებენ</li>
+          <li>ვიზუალურად მოწესრიგებული, პროფესიონალური სტრუქტურა</li>
+        </ul>
+      </div>
+      <div class="svc-card">
+        <span class="tag">Document</span>
+        <h3>ინგლისური CV</h3>
+        <div class="price-row"><span class="price">10</span><span class="price-unit">ლარი</span></div>
+        <ul class="svc-list">
+          <li>გრამატიკულად გამართული, ბუნებრივი ინგლისური</li>
+          <li>თანამედროვე, სუფთა ფორმატი</li>
+          <li>თქვენი გამოცდილების მკაფიოდ წარმოჩენა</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">ნიმუშები</div>
+      <h2>როგორ გამოიყურება მზა სამუშაო</h2>
+      <p>ქვემოთ ნახავთ რეალურ, გამართულ LinkedIn პროფილს და CV-ის ლეიაუთის ნიმუშს.</p>
+    </div>
+    <div class="port-grid">
+      <div class="browser-card">
+        <div class="browser-bar">
+          <div class="browser-dot"></div><div class="browser-dot"></div><div class="browser-dot"></div>
+          <div class="browser-url">linkedin.com/in/nikoloz-mamaladze</div>
+        </div>
+        <div class="browser-body">
+          <span class="li-badge">LinkedIn · Live profile</span>
+          <h4>რეალური, გამართული პროფილი</h4>
+          <p>ნახეთ, როგორ ვაწესრიგებ სათაურს, გამოცდილების აღწერასა და პროფილის სტრუქტურას რეალურ მაგალითზე.</p>
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/nikoloz-mamaladze/?skipRedirect=true" target="_blank" rel="noopener">პროფილის ნახვა</a>
+        </div>
+      </div>
+      <div class="mock-card">
+        <div class="mock-doc">
+          <div class="mock-name"></div>
+          <div class="mock-title"></div>
+          <div class="mock-rule"></div>
+          <div class="mock-line" style="width:90%"></div>
+          <div class="mock-line" style="width:75%"></div>
+          <div class="mock-line" style="width:82%"></div>
+          <div class="mock-rule"></div>
+          <div class="mock-line" style="width:60%"></div>
+          <div class="mock-line" style="width:70%"></div>
+        </div>
+        <div class="mock-caption">CV-ის ლეიაუთის ნიმუში — დამატებითი სამუშაოები მალე</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">პროცესი</div>
+      <h2>შეკვეთიდან მიწოდებამდე</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h4>შეკვეთა</h4>
+        <p>მომწერეთ Instagram-ზე ან Messenger-ში და მითხარით, რომელი სერვისი გჭირდებათ.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h4>ინფორმაციის შეგროვება</h4>
+        <p>გამომიგზავნეთ არსებული CV/LinkedIn ან უბრალოდ მომიყევით თქვენი გამოცდილების შესახებ.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h4>მიწოდება</h4>
+        <p>მზა, გამართული ვერსია გადმოგეცემათ შეთანხმებულ ვადაში, შესწორებების შესაძლებლობით.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band" id="contact">
+  <div class="wrap contact-inner">
+    <h2>დავიწყოთ თქვენი პროფილი</h2>
+    <div class="contact-links">
+      <a class="clink" href="https://instagram.com/nika.mml" target="_blank" rel="noopener">
+        <div><span class="plat">Instagram</span><span class="handle">@nika.mml</span></div>
+      </a>
+      <a class="clink" href="#">
+        <div><span class="plat">Messenger</span><span class="handle">Nikoloz Mamaladze</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>SHIJI SERVICES — CV &amp; LINKEDIN, TBILISI</footer>
+
+</body>
+</html>
